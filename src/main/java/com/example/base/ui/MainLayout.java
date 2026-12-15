@@ -28,8 +28,8 @@ public final class MainLayout extends AppLayout {
         var appLogo = new Avatar("My Application");
         appLogo.addClassName("app-logo");
         appLogo.addThemeVariants(AvatarVariant.AURA_FILLED, AvatarVariant.XSMALL);
+var appName = new Span("Namegenerator");
 
-        var appName = new Span("My Application");
         appName.addClassName("app-name");
 
         var header = new HorizontalLayout(appLogo, appName);
