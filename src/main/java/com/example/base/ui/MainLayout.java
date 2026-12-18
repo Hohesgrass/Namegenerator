@@ -1,5 +1,7 @@
 package com.example.base.ui;
 
+import com.vaadin.flow.component.select.Select;
+
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.Unit;
 import com.vaadin.flow.component.applayout.AppLayout;
@@ -21,6 +23,11 @@ public final class MainLayout extends AppLayout {
     MainLayout() {
         setPrimarySection(Section.DRAWER);
         addToDrawer(createApplicationHeader(), createApplicationDrawer(), createApplicationFooter());
+Select<LabelAndValue> select = new Select<>("Select");
+select.setItems(new LabelAndValue("First", "first"), new LabelAndValue("Second", "second"), new LabelAndValue("Third", "third", false), new LabelAndValue("Fourth", "fourth"));
+select.setItemLabelGenerator(LabelAndValue::label);
+select.setItemEnabledProvider(LabelAndValue::enabled);
+setContent(select);
     }
 
     private Component createApplicationHeader() {
@@ -71,4 +78,10 @@ var appName = new Span("Namegenerator");
             return new SideNavItem(menuEntry.title(), menuEntry.menuClass());
         }
     }
+public record LabelAndValue(String label, String value, boolean enabled) {
+
+    LabelAndValue(String label, String value) {
+        this(label, value, true);
+    }
+}
 }
